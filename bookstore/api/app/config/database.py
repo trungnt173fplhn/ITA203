@@ -13,7 +13,6 @@ def get_connection():
             user=os.getenv("DB_USER"),
             password=os.getenv("DB_PASSWORD"),
             cursor_factory=psycopg2.extras.RealDictCursor 
-            
         )
         return connection
     except Exception as e:
