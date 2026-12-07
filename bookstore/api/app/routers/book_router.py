@@ -20,3 +20,13 @@ def create_book(
     cover_image: UploadFile = File(None)
 ):
     return book_service.create_book(title, price, author_id, category_id, cover_image)
+@router.put("/{book_id}", response_model=BookBase, status_code= status.HTTP_201_CREATED)
+def update_book(
+    book_id: int,
+    title: str = Form(...),
+    price: float = Form(0.0),
+    author_id: int = Form(...),
+    category_id: int = Form(...),
+    cover_image: UploadFile = File(None)
+):
+    return book_service.update_book(book_id, title, price, author_id, category_id, cover_image)
