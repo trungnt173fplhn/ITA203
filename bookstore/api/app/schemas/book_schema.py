@@ -10,4 +10,4 @@ class BookBase(BaseModel):
     category_id: int
     category_name: Optional[str] = None
     author_name: Optional[str] = None
-    created_at: Optional[datetime] = None
+    created_at: datetime
